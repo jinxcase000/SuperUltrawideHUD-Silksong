@@ -5,7 +5,9 @@ using UnityEngine;
 
 namespace SuperUltrawideHUD
 {
-    [BepInPlugin(Guid, "Super Ultrawide HUD (32:9)", "1.0.1")]
+    [BepInPlugin(Guid, "Super Ultrawide HUD (32:9)", "1.1.0")]
+    // Load after p1xel8ted's UltrawideFixes if it is installed, so we can see it and stand our ultrawide part down.
+    [BepInDependency(Ultrawide.UltrawideCore.OriginalGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "jinxcase000.SuperUltrawideHUD";
@@ -215,7 +217,10 @@ namespace SuperUltrawideHUD
             DebugDump = Config.Bind("99. DEBUG", "DebugDump", false,
                 "F9: dump the open menu's object tree to menu_dump.txt. F10: dump large renderers in view (masks, scene edges) to scene_dump.txt. Both next to the mod dll; each file starts fresh every game session, then further presses add to it.");
 
-            new HarmonyLib.Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
+            var harmony = new HarmonyLib.Harmony(Guid);
+            harmony.PatchAll(typeof(CursorClampPatch));
+            harmony.PatchAll(typeof(CursorSetClampPatch));
+            Ultrawide.UltrawideCore.Init(Config, harmony);
 
             var go = new GameObject("SuperUltrawideHUD");
             DontDestroyOnLoad(go);

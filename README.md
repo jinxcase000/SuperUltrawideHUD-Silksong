@@ -1,9 +1,12 @@
 # Super Ultrawide HUD (32:9) for Hollow Knight: Silksong
 
-A BepInEx mod that makes Silksong's menus and HUD fit **32:9 super-ultrawide
-screens** (5120x1440, 3840x1080). The world already renders at 32:9 with the
-built-in ultrawide fix; this mod also spreads the menus across the full width
-instead of leaving them squeezed into the middle 16:9 slice.
+An all-in-one BepInEx mod for **32:9 super-ultrawide screens** (5120x1440,
+3840x1080). It makes Silksong render across the whole screen, puts the HUD at
+the real screen edge, and spreads the menus across the full width instead of
+leaving them squeezed into the middle 16:9 slice.
+
+The full-width view is adapted from p1xel8ted's
+[UltrawideFixes](https://github.com/p1xel8ted/UltrawideFixes) - see Credits.
 
 > **Built and tested at 32:9 (5120x1440).** Content offsets scale with the
 > aspect ratio, so 21:9 and 24:10 should work, but they are untested. At 16:9
@@ -11,6 +14,10 @@ instead of leaving them squeezed into the middle 16:9 slice.
 
 ## What it fixes
 
+- **Full-width view** - removes the 16:9 limit so the game fills the screen,
+  fixes black bars at the sides of rooms, and lists your native resolution in
+  the game's resolution menu.
+- **HUD** - health, silk and currency move out to the real screen edge.
 - **Menu frame** - the border, title, tabs and pane arrows move out to the
   screen edges; the black side bars are gone.
 - **Inventory** - equipment block on the left, description on the right, item
@@ -57,6 +64,18 @@ wide); negative moves left, positive moves right.
 
 | Section | Setting | Range | Default |
 |---|---|---|---|
+| 00. ULTRAWIDE | Show Main Resolution Only | On/Off | On |
+| | HUD Position | 0 to 100 | 100 |
+| | HUD Nudge | -3 to 3 | -0.5 |
+| | Field of View | -5 to 25 | 0 |
+| | Hero Light | On/Off | On |
+| | Reduce Hero Light | On/Off | Off |
+| | Vignette | On/Off | On |
+| | Vignette Strength | 0 to 1 | 1 |
+| | Edge Fix Quality | Off / Automatic / High | High |
+| | Edge Detection Sensitivity | 0 to 1 | 0.2 |
+| | Splash Screens | On/Off | On |
+| | Menu Clutter | On/Off | On |
 | 01. MENU FRAME | Wide Frame | On/Off | On |
 | | Border Position | 0 to 100 | 100 |
 | 02. INVENTORY | Wide Layout | On/Off | On |
@@ -102,6 +121,12 @@ next to the DLL.
 The settings file is `BepInEx/config/jinxcase000.SuperUltrawideHUD.cfg`.
 Settings files from earlier test builds are migrated automatically.
 
+## Using it with UltrawideFixes
+
+You don't need UltrawideFixes any more. If it is installed anyway, this mod
+notices, leaves the view and HUD offset to it, and only does the menu layout.
+The 00. ULTRAWIDE settings then do nothing.
+
 ## Not yet checked at 32:9
 
 Area and boss title cards, Bellway travel, the quest board (wish wall), the
@@ -123,9 +148,10 @@ dotnet build src/SuperUltrawideHUD.csproj -c Release `
 ## Credits
 
 - **p1xel8ted** - [UltrawideFixes](https://github.com/p1xel8ted/UltrawideFixes),
-  the mod that made Silksong playable at 32:9 in the first place. Its
-  aspect-ratio and camera work is the foundation everything here sits on.
-  Thank you.
+  the mod that made Silksong playable at 32:9 in the first place. The whole
+  00. ULTRAWIDE part (view, edge fix, HUD offset, FOV, light and vignette
+  options) is adapted from it under the GPL-3.0; the files in `src/Ultrawide/`
+  say what was changed. Thank you.
 - Team Cherry, for Silksong.
 - Built with help from Claude (Anthropic).
 

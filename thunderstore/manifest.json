@@ -1,8 +1,8 @@
 {
   "name": "SuperUltrawideHUD",
-  "version_number": "1.0.1",
+  "version_number": "1.1.0",
   "website_url": "https://github.com/jinxcase000/SuperUltrawideHUD-Silksong",
-  "description": "32:9 super-ultrawide menu and HUD layout for Silksong: spreads the inventory, crest, tasks, journal, map, shops and title screens across the full width. Every fix has its own F1 setting.",
+  "description": "All-in-one 32:9 super-ultrawide fix for Silksong: full-width view and HUD (based on p1xel8ted's UltrawideFixes) plus menus, map, shops and title screens laid out across the whole screen.",
   "dependencies": [
     "silksong_modding-BepInExPack_Silksong-1.0.3",
     "jakobhellermann-BepInExConfigurationManager-18.4.1"
