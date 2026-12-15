@@ -19,7 +19,8 @@ The full-width view is adapted from p1xel8ted's
   the game's resolution menu.
 - **HUD** - health, silk and currency move out to the real screen edge.
 - **Menu frame** - the border, title, tabs and pane arrows move out to the
-  screen edges; the black side bars are gone.
+  screen edges; the black side bars are gone. Changing tabs slides the panes
+  across the full width, so the old one doesn't linger at the edge.
 - **Inventory** - equipment block on the left, description on the right, item
   grid in the middle. Divider lines hidden.
 - **Crest** - three columns: crest and its extra tool slots on the left, tool
@@ -78,6 +79,7 @@ wide); negative moves left, positive moves right.
 | | Menu Clutter | On/Off | On |
 | 01. MENU FRAME | Wide Frame | On/Off | On |
 | | Border Position | 0 to 100 | 100 |
+| | Wide Tab Slide | On/Off | On |
 | 02. INVENTORY | Wide Layout | On/Off | On |
 | | Equipment Offset | -20 to 5 | -10 |
 | | Description Offset | -5 to 20 | 10 |

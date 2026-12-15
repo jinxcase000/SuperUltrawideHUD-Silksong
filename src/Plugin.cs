@@ -19,6 +19,7 @@ namespace SuperUltrawideHUD
         // ---- Menu frame (shared by every inventory screen) ----
         internal static ConfigEntry<bool> FrameFix;
         internal static ConfigEntry<int> BorderPercent;
+        internal static ConfigEntry<bool> TabSlide;
 
         // ---- Inventory screen ----
         internal static ConfigEntry<bool> InvLayout;
@@ -136,6 +137,8 @@ namespace SuperUltrawideHUD
                 "Push the menu border, title, tabs and pane arrows out to the screen edges and remove the black side bars.");
             BorderPercent = Config.Bind("01. MENU FRAME", "Border Position", 100,
                 new ConfigDescription("0 = vanilla 16:9 spot, 100 = screen edges.", new AcceptableValueRange<int>(0, 100)));
+            TabSlide = Config.Bind("01. MENU FRAME", "Wide Tab Slide", true,
+                "When changing tabs, slide the old and new panes across the full screen width so the old one doesn't linger at the screen edge.");
 
             InvLayout = Config.Bind("02. INVENTORY", "Wide Layout", true,
                 "Spread the equipment block (left) and description block (right) apart. The item grid stays put.");
@@ -231,6 +234,7 @@ namespace SuperUltrawideHUD
             go.AddComponent<ProfileLayout>();
             go.AddComponent<ShopLayout>();
             go.AddComponent<MenuLayout>();
+            go.AddComponent<PaneSlideFix>();
             Log.LogInfo("Loaded");
         }
     }

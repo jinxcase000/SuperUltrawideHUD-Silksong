@@ -8,6 +8,8 @@
   plus a fine nudge, so it follows the aspect ratio.
 - If UltrawideFixes is installed alongside, this mod leaves the view to it and only does the layout.
 - Licence changed to GPL-3.0.
+- Tab changes: panes slide across the full screen width (new setting Wide Tab Slide), and the
+  centred Journal creature and crest picker arrows now leave with their pane instead of staying on screen.
 
 ## 1.0.1
 - First public release.

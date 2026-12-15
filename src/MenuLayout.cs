@@ -133,8 +133,8 @@ namespace SuperUltrawideHUD
             // clear of the crest row.
             Part frameL = parts.Find(q => q.path == "Border/Arrows/Arrow Left");
             Part frameR = parts.Find(q => q.path == "Border/Arrows/Arrow Right");
-            Part pickL = Add("Tools/Crest Group/Arrow Left", p => Plugin.CrestLayout.Value && frameL.t != null ? (frameL.t.position.x - BaseWorldX(p)) * Plugin.PickerArrowPercent.Value / 100f : 0f);
-            Part pickR = Add("Tools/Crest Group/Arrow Right", p => Plugin.CrestLayout.Value && frameR.t != null ? (frameR.t.position.x - BaseWorldX(p)) * Plugin.PickerArrowPercent.Value / 100f : 0f);
+            Part pickL = Add("Tools/Crest Group/Arrow Left", p => Plugin.CrestLayout.Value && frameL.t != null ? (frameL.t.position.x - RestWorldX(p)) * Plugin.PickerArrowPercent.Value / 100f : 0f);
+            Part pickR = Add("Tools/Crest Group/Arrow Right", p => Plugin.CrestLayout.Value && frameR.t != null ? (frameR.t.position.x - RestWorldX(p)) * Plugin.PickerArrowPercent.Value / 100f : 0f);
 
             // These sit under the menu's dark edge (Menu_Border_Black, sorting order 100) at order 10.
             // The frame's own pane arrows use 101, so match that once they are moved out to the edge.
@@ -211,7 +211,22 @@ namespace SuperUltrawideHUD
             return parent != null ? parent.TransformPoint(lp).y : lp.y;
         }
 
-        private static float ToCentre(Part p) => -BaseWorldX(p);
+        // How far the pane this part belongs to is currently slid sideways (tab change animation).
+        // Panes rest at local x = 0 under the InventoryPaneList; while you change tabs the game
+        // slides them out/in. Anything we place against a fixed screen spot (centre, frame) has to
+        // ride along with that slide, or it stays pinned on screen while its pane leaves.
+        private static float PaneShift(Part p)
+        {
+            Transform t = p.t;
+            while (t.parent != null && t.parent.GetComponent<InventoryPaneList>() == null) t = t.parent;
+            if (t.parent == null) return 0f;
+            return t.position.x - t.parent.position.x;
+        }
+
+        // World x of this part at its vanilla local position, with its pane at rest.
+        private static float RestWorldX(Part p) => BaseWorldX(p) - PaneShift(p);
+
+        private static float ToCentre(Part p) => -RestWorldX(p);
 
         // Which side of the screen an object (or, for a container, its contents) sits on.
         private static float SideOf(Transform t)
