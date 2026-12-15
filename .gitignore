@@ -1,0 +1,8 @@
+bin/
+obj/
+lib/
+dist/
+*.user
+.vs/
+menu_dump.txt
+scene_dump.txt
