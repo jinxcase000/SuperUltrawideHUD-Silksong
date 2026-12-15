@@ -50,7 +50,9 @@ The full-width view is adapted from p1xel8ted's
 ## Install
 
 **Mod manager (r2modman, Gale, Cogfly):** search for "SuperUltrawideHUD" and
-install. Dependencies come along automatically.
+install, or use **Install with App** on the
+[Thunderstore page](https://thunderstore.io/c/hollow-knight-silksong/p/jinxcase000/SuperUltrawideHUD/).
+Dependencies come along automatically.
 
 **Manual:** download the zip from the
 [releases page](https://github.com/jinxcase000/SuperUltrawideHUD-Silksong/releases)
